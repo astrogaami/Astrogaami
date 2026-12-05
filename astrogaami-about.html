@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Astrogaami | Creator of the Gopada Framework</title>
+<meta name="description" content="Astrogaami: creator of the Gopada framework — lean, repeatable, Parashari-based functional astrology. Papers, open-source tools and blog.">
+<style>
+:root{--ink:#1d2433;--mute:#667085;--line:#eceff4;--soft:#f8f9fc;--acc:#b7062b;--acc2:#b7062b;--blue:#b7062b}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#fff;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+nav{display:flex;align-items:center;justify-content:space-between;padding:20px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.2px}
+.wm{height:30px;width:auto;display:block}
+nav .links{display:flex;gap:22px;font-size:14px;color:var(--mute)}
+nav .links a:hover{color:var(--ink)}
+.hero{padding:72px 0 40px;text-align:center}
+.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--acc2);font-weight:600}
+h1{font-size:clamp(34px,6vw,54px);line-height:1.1;margin:10px 0 14px;font-weight:750;letter-spacing:-.02em}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--acc),var(--acc));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{max-width:640px;margin:0 auto;color:var(--mute);font-size:18px}
+.cta{display:flex;gap:12px;justify-content:center;margin-top:28px;flex-wrap:wrap}
+.btn{padding:11px 20px;border-radius:999px;font-size:14px;font-weight:600;border:1px solid var(--line);background:#fff;transition:.15s}
+.btn:hover{border-color:#d5dae4;transform:translateY(-1px)}
+.btn.pri{background:var(--ink);color:#fff;border-color:var(--ink)}
+section{padding:44px 0}
+h2{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);font-weight:600;margin-bottom:22px}
+.gopada{background:var(--soft);border:1px solid var(--line);border-radius:20px;padding:32px;display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:center}
+.gopada h3{font-size:24px;line-height:1.25;margin-bottom:10px}
+.gopada p{color:var(--mute)}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{font-size:13px;padding:6px 12px;border-radius:999px;background:#fff;border:1px solid var(--line)}
+.formula{font-family:ui-monospace,Menlo,Consolas,monospace;background:#fff;border:1px dashed #efc3cc;border-radius:12px;padding:14px 16px;font-size:14px;color:var(--acc2);margin-top:14px}
+.papers{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.paper{display:block;border:1px solid var(--line);border-radius:20px;padding:28px;background:#fff;position:relative;overflow:hidden;transition:.18s}
+.paper:before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--acc)}
+.paper:hover{box-shadow:0 14px 40px rgba(29,36,51,.08);transform:translateY(-3px)}
+.tag{font-size:12px;color:var(--acc2);font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.paper h3{font-size:22px;line-height:1.25;margin:10px 0 8px}
+.paper p{color:var(--mute);font-size:15px}
+.paper .meta{margin-top:16px;font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding-top:12px}
+.paper .go{margin-top:10px;font-size:14px;font-weight:600;color:var(--blue)}
+.apps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.app{border:1px solid var(--line);border-radius:16px;padding:20px;background:#fff;transition:.15s;display:block}
+.app:hover{border-color:#d5dae4;box-shadow:0 8px 24px rgba(29,36,51,.06)}
+.app b{display:block;font-size:15px;margin-bottom:6px;word-break:break-word}
+.app span{font-size:13.5px;color:var(--mute)}
+.more{margin-top:18px;font-size:14px;color:var(--mute)}
+.more a{color:var(--blue);font-weight:600}
+.posts a{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+.posts a:hover{color:var(--acc2)}
+.posts small{color:var(--mute);white-space:nowrap}
+footer{padding:40px 0 70px;text-align:center;color:var(--mute);font-size:14px}
+footer a{color:var(--ink);font-weight:600}
+.mark{position:fixed;right:12px;bottom:10px;font-size:10px;color:rgba(80,90,110,.45);pointer-events:none;letter-spacing:.02em;z-index:9}
+@media(max-width:760px){.gopada,.papers{grid-template-columns:1fr}.apps{grid-template-columns:1fr 1fr}nav .links{display:none}}
+@media(max-width:480px){.apps{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ag-logo" viewBox="0 0 729 107"><g id="#b7062bff">
+<path fill="#b7062b" d=" M 51.48 0.00 L 56.50 0.00 C 77.97 1.09 97.87 16.23 104.33 36.78 C 110.03 53.69 106.47 73.32 95.13 87.11 C 85.80 98.81 71.39 106.08 56.49 107.00 L 50.52 107.00 C 24.05 105.94 1.09 82.93 0.00 56.48 L 0.00 50.52 C 1.09 23.75 24.65 0.48 51.48 0.00 M 59.47 25.65 C 56.40 27.12 55.66 31.57 57.86 34.10 C 60.82 37.80 68.04 35.95 68.24 30.99 C 68.82 26.44 63.21 23.48 59.47 25.65 M 30.80 41.02 C 30.87 43.40 29.60 46.59 31.71 48.38 C 34.35 49.38 37.26 48.94 40.02 49.10 C 42.68 54.82 42.58 64.70 34.15 64.64 C 32.00 70.99 39.28 75.00 44.58 72.40 C 53.40 68.64 53.74 56.65 50.14 49.03 C 52.80 49.02 55.46 49.00 58.13 48.98 C 58.35 59.15 57.71 69.37 58.42 79.51 C 60.13 83.37 65.38 81.86 68.63 81.15 C 68.57 70.46 68.60 59.76 68.62 49.06 C 70.64 49.00 72.66 48.93 74.68 48.85 C 74.93 46.39 74.89 43.92 74.47 41.48 C 59.97 40.37 45.35 41.29 30.80 41.02 Z" />
+<path fill="#b7062b" d=" M 715.30 0.00 L 719.71 0.00 C 726.51 1.15 730.53 9.10 727.37 15.24 C 723.77 23.29 710.25 22.90 707.30 14.52 C 704.70 8.41 708.80 1.11 715.30 0.00 Z" />
+<path fill="#b7062b" d=" M 483.42 30.38 C 487.97 25.85 494.94 25.66 500.96 25.09 C 512.18 24.32 527.02 26.65 531.34 38.76 C 533.95 49.28 532.04 60.32 532.65 71.05 C 533.67 80.06 523.51 83.87 516.33 85.15 C 506.33 86.61 495.30 86.84 486.25 81.68 C 476.22 76.03 475.25 59.34 484.86 52.87 C 493.45 47.65 504.00 48.84 513.55 47.10 C 513.01 44.82 512.38 42.09 509.82 41.33 C 501.63 38.41 492.76 40.77 484.84 43.48 C 482.10 39.83 480.23 34.34 483.42 30.38 M 499.53 62.40 C 496.41 63.92 497.15 68.90 500.21 70.04 C 504.37 71.83 509.01 70.65 513.27 69.88 C 513.36 66.69 513.38 63.51 513.38 60.33 C 508.77 60.84 503.80 60.32 499.53 62.40 Z" />
+<path fill="#b7062b" d=" M 546.42 30.38 C 550.97 25.85 557.94 25.66 563.96 25.09 C 575.18 24.32 590.02 26.65 594.34 38.76 C 596.95 49.28 595.04 60.32 595.65 71.06 C 596.67 80.06 586.51 83.87 579.33 85.15 C 569.33 86.61 558.29 86.84 549.25 81.68 C 539.22 76.02 538.26 59.34 547.86 52.87 C 556.45 47.65 567.00 48.84 576.55 47.10 C 576.01 44.83 575.38 42.09 572.82 41.33 C 564.63 38.40 555.76 40.77 547.84 43.48 C 545.10 39.83 543.23 34.33 546.42 30.38 M 562.53 62.39 C 559.42 63.91 560.14 68.89 563.21 70.03 C 567.37 71.83 572.01 70.65 576.27 69.88 C 576.36 66.69 576.38 63.51 576.38 60.33 C 571.77 60.84 566.80 60.32 562.53 62.39 Z" />
+<path fill="#b7062b" d=" M 616.50 29.30 C 627.76 23.75 642.15 22.99 652.89 30.17 C 662.31 24.23 674.89 23.03 684.92 28.14 C 691.45 31.44 694.98 38.81 694.91 45.95 C 695.05 58.66 694.92 71.38 694.96 84.09 C 688.62 84.85 678.62 87.39 675.53 79.82 C 674.09 68.35 675.77 56.65 674.70 45.13 C 673.15 39.36 665.60 40.23 661.49 42.58 C 661.48 56.43 661.57 70.29 661.44 84.14 C 655.12 84.78 645.11 87.44 642.10 79.84 C 640.47 68.29 642.40 56.46 641.12 44.87 C 639.24 39.66 632.28 40.12 628.19 42.27 C 627.73 56.22 628.14 70.18 627.99 84.14 C 621.42 85.00 610.16 87.44 608.31 78.53 C 607.68 65.70 608.17 52.81 608.06 39.97 C 607.72 34.77 612.36 31.37 616.50 29.30 Z" />
+<path fill="#b7062b" d=" M 424.06 30.10 C 434.39 24.67 447.28 24.69 457.94 29.17 C 462.78 31.28 468.51 34.94 468.15 40.96 C 468.20 54.97 468.26 68.99 468.11 83.00 C 468.14 90.23 464.32 97.31 458.15 101.10 C 449.83 106.29 439.49 106.63 430.02 105.51 C 425.23 104.74 419.71 103.54 416.84 99.21 C 414.20 94.97 415.56 89.54 418.75 86.02 C 426.92 89.89 436.85 92.20 445.45 88.37 C 448.67 87.00 449.39 83.36 449.67 80.25 C 438.25 83.76 423.36 82.59 416.26 71.76 C 408.12 58.87 409.79 38.05 424.06 30.10 M 433.62 45.64 C 430.42 50.65 430.57 57.57 433.26 62.76 C 436.62 68.13 444.00 67.64 449.03 65.12 C 449.04 57.69 449.02 50.26 449.04 42.84 C 443.94 41.23 437.12 40.79 433.62 45.64 Z" />
+<path fill="#b7062b" d=" M 707.49 28.53 C 712.74 27.12 718.63 25.95 723.80 28.23 C 727.28 30.12 727.53 34.51 727.52 38.01 C 727.45 53.37 727.57 68.73 727.45 84.08 C 722.30 84.81 716.84 85.82 711.80 84.07 C 708.22 82.65 707.39 78.42 707.50 74.99 C 707.49 59.50 707.51 44.01 707.49 28.53 Z" />
+</g>
+<g id="#121212ff">
+<path fill="#121212" d=" M 253.28 15.72 C 259.02 14.47 265.97 13.17 271.00 17.01 C 274.17 21.00 272.66 26.58 273.00 31.28 C 278.21 31.32 283.41 31.29 288.61 31.36 C 290.13 35.89 291.92 42.21 287.74 45.83 C 283.23 48.09 277.87 46.68 273.01 47.02 C 273.33 53.85 272.25 60.85 273.60 67.58 C 276.74 71.89 283.08 69.97 287.53 69.38 C 291.62 74.25 290.14 82.81 283.71 84.79 C 275.54 87.03 265.67 86.71 258.79 81.24 C 254.45 77.52 253.30 71.50 253.31 66.05 C 253.29 49.27 253.36 32.50 253.28 15.72 Z" />
+<path fill="#121212" d=" M 200.43 30.41 C 210.08 22.90 224.07 22.84 235.14 26.96 C 242.20 29.45 242.94 38.79 238.06 43.73 C 231.37 41.05 223.83 38.84 216.66 40.76 C 213.89 41.14 213.20 45.31 216.10 46.08 C 223.38 48.67 231.63 49.16 237.97 54.05 C 246.70 60.37 245.91 75.26 237.10 81.15 C 229.52 86.40 219.75 86.42 210.93 85.67 C 205.35 85.03 198.92 83.41 195.90 78.21 C 193.70 74.02 195.58 69.20 198.70 66.07 C 205.82 69.65 214.22 72.59 222.14 70.09 C 225.06 69.17 225.03 64.55 221.90 63.97 C 215.36 61.91 208.17 61.56 202.27 57.74 C 192.64 52.42 192.17 37.17 200.43 30.41 Z" />
+<path fill="#121212" d=" M 134.40 30.38 C 139.27 25.68 146.62 25.52 152.97 25.04 C 163.94 24.42 178.20 26.99 182.33 38.77 C 184.96 49.29 183.04 60.32 183.66 71.05 C 184.76 79.39 175.67 83.37 168.97 84.83 C 158.52 86.67 146.85 87.09 137.32 81.72 C 126.77 75.88 126.21 57.91 137.07 52.14 C 145.34 47.99 154.93 48.51 163.90 47.39 C 164.78 44.58 162.91 41.72 160.13 41.04 C 152.06 38.61 143.55 40.82 135.82 43.46 C 133.13 39.80 131.24 34.33 134.40 30.38 M 150.44 62.45 C 147.50 64.00 148.17 68.70 151.03 69.97 C 155.16 71.80 159.84 70.80 164.07 69.86 C 164.41 66.72 164.49 63.55 164.35 60.39 C 159.71 60.83 154.70 60.29 150.44 62.45 Z" />
+<path fill="#121212" d=" M 311.79 27.87 C 319.32 25.40 327.93 23.46 335.56 26.46 C 341.06 28.87 340.42 35.73 338.83 40.45 C 332.52 40.59 326.28 41.64 320.25 43.49 C 319.64 57.02 320.19 70.58 319.99 84.13 C 314.95 84.85 309.64 85.76 304.68 84.17 C 300.94 82.93 299.96 78.56 300.03 75.06 C 300.11 63.07 299.88 51.06 300.14 39.08 C 300.39 32.86 306.63 29.64 311.79 27.87 Z" />
+<path fill="#121212" d=" M 366.45 25.74 C 377.98 23.31 391.47 26.31 398.90 36.01 C 408.28 48.98 407.18 69.97 394.12 80.13 C 382.06 88.60 363.82 88.21 352.64 78.36 C 336.15 63.08 342.74 29.40 366.45 25.74 M 370.37 41.44 C 362.92 45.52 363.22 55.94 365.09 63.11 C 366.55 69.60 375.14 72.66 380.23 68.30 C 385.50 63.19 385.04 54.78 383.61 48.17 C 382.38 42.44 375.75 38.96 370.37 41.44 Z" />
+</g></symbol></svg>
+<div class="wrap">
+  <nav>
+    <a class="brand" href="#" aria-label="Astrogaami"><svg class="wm" viewBox="0 0 729 107" role="img"><use href="#ag-logo"/></svg></a>
+    <div class="links"><a href="#gopada">Gopada</a><a href="#papers">Papers</a><a href="#tools">Open source</a><a href="#blog">Blog</a></div>
+  </nav>
+
+  <header class="hero">
+        <div class="eyebrow">Astrogaami · Jyotisha research &amp; publishing</div>
+    <h1>Creator of the<br><em>Gopada framework</em></h1>
+    <p class="lead">I'm Astrogaami. I build lean, repeatable, Parashari-based functional astrology methods, and I test them honestly.</p>
+    <div class="cta">
+      <a class="btn pri" href="#papers">Read the papers</a>
+      <a class="btn" href="https://github.com/astrogaami/" target="_blank" rel="noopener">Open-source apps</a>
+      <a class="btn" href="https://astrogaami.wordpress.com/" target="_blank" rel="noopener">Blog</a>
+    </div>
+  </header>
+
+  <section id="gopada">
+    <h2>The framework</h2>
+    <div class="gopada">
+      <div>
+        <h3>Gopada: one simple idea, applied everywhere</h3>
+        <p>Reduce any method to a working lagna, then read the chart as “xL in yH”. Names, transits, dashas and prashna all follow the same lord-and-house logic, so the method stays short, repeatable and free of fitting.</p>
+        <div class="formula">Working lagna → its lord (xL) placed in house (yH) → read the event</div>
+      </div>
+      <div class="pills">
+        <span class="pill">Parashari-based</span><span class="pill">Functional astrology</span>
+        <span class="pill">Lean &amp; repeatable</span><span class="pill">Lord-based reading</span>
+        <span class="pill">Falsifiable</span><span class="pill">Tested on chart corpora</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="papers">
+    <h2>Published research</h2>
+    <div class="papers">
+      <a class="paper" href="https://doi.org/10.22271/24564427.2026.v11.i10a.356" target="_blank" rel="noopener">
+        <div class="tag">Paper · Gopada framework</div>
+        <h3>Gopada Lagna</h3>
+        <p>The core of the Gopada framework: a lean, repeatable working lagna that turns Parashari functional reading into a method anyone can reproduce.</p>
+        <div class="meta">International Journal of Jyotish Research · Vol 11, Issue 10 · 2026</div>
+        <div class="go">Read the paper →</div>
+      </a>
+      <a class="paper" href="https://doi.org/10.22271/24564427.2026.v11.i8a.343" target="_blank" rel="noopener">
+        <div class="tag">Paper · Name method</div>
+        <h3>The Name as a Coordinate: Katapayadi – Sigma Method</h3>
+        <p>Maps a name to a zodiac coordinate with a summation-based Katapayadi, giving a simple route from name to chart reading.</p>
+        <div class="meta">International Journal of Jyotish Research · Vol 11, Issue 8 · 2026</div>
+        <div class="go">Read the paper →</div>
+      </a>
+    </div>
+  </section>
+
+  <section id="tools">
+    <h2>Open-source apps</h2>
+    <div class="apps">
+      <a class="app" href="https://github.com/astrogaami/JaiminiDasha" target="_blank" rel="noopener"><b>JaiminiDasha</b><span>Single-file tool for Jaimini dasha research: Chara Karakas and many dasha systems from JHora longitudes.</span></a>
+      <a class="app" href="https://github.com/astrogaami/Nama-Kanda--Sigma-KaTaPaYaDi" target="_blank" rel="noopener"><b>Nama Kanda · Sigma Katapayadi</b><span>Offline browser tool that maps names to zodiac coordinates.</span></a>
+      <a class="app" href="https://github.com/astrogaami/Abhaya-Swara-Yoga-App" target="_blank" rel="noopener"><b>Abhaya Swara Yoga</b><span>Swara Yoga companion: active nostril from sunrise and sunset, tithi, suggested activities.</span></a>
+      <a class="app" href="https://github.com/astrogaami/Bulk-JHD---Jagannatha-Hora-file-creator" target="_blank" rel="noopener"><b>Bulk JHD Creator</b><span>Generates batches of .jhd files for Jagannatha Hora using open location APIs.</span></a>
+      <a class="app" href="https://github.com/astrogaami/JHoraKundaliStudio-North-South" target="_blank" rel="noopener"><b>JHora Kundali Studio</b><span>North and South Indian chart studio for JHora data.</span></a>
+      <a class="app" href="https://github.com/astrogaami/Pixel-Prashna-Arudha-Prashna" target="_blank" rel="noopener"><b>Pixel Prashna</b><span>Arudha-based prashna tool.</span></a>
+    </div>
+    <p class="more">More on the way. <a href="https://github.com/astrogaami/" target="_blank" rel="noopener">See all repositories on GitHub →</a></p>
+  </section>
+
+  <section id="blog">
+    <h2>Latest from the blog</h2>
+    <div class="posts">
+      <a href="https://astrogaami.wordpress.com/2026/12/05/do-venus-and-mars-share-an-element-a-small-test-and-how-we-decided-what-to-believe/" target="_blank" rel="noopener"><span>Do Venus and Mars share an element? A small test, and how we decided what to believe</span><small>5 Dec 2026</small></a>
+      <a href="https://astrogaami.wordpress.com/2026/12/01/the-harmonic-fold-unlocking-the-hidden-geometry-of-your-birth-chart/" target="_blank" rel="noopener"><span>The Harmonic Fold: Unlocking the Hidden Geometry of Your Birth Chart</span><small>1 Dec 2026</small></a>
+      <a href="https://astrogaami.wordpress.com/2026/12/01/beyond-the-moment-a-new-framework-for-dasha-bhukti-ruling-planets-in-kp-astrology/" target="_blank" rel="noopener"><span>Beyond the Moment: A New Framework for Dasha-Bhukti Ruling Planets in KP Astrology</span><small>1 Dec 2026</small></a>
+      <a href="https://astrogaami.wordpress.com/2026/11/18/mrityu-bhaga-classical-sensitive-degrees-nakshatra-muhurtas-and-their-application-in-jyotisha/" target="_blank" rel="noopener"><span>Mrityu Bhaga: Classical Sensitive Degrees, Nakshatra Muhurtas and Their Application</span><small>18 Nov 2026</small></a>
+    </div>
+    <p class="more"><a href="https://astrogaami.wordpress.com/" target="_blank" rel="noopener">Visit the blog →</a></p>
+  </section>
+
+  <footer>
+    Reach me at <a href="mailto:astrogaami@gmail.com">astrogaami@gmail.com</a> · <a href="https://www.astrogaami.com">www.astrogaami.com</a>
+  </footer>
+</div>
+<div class="mark">www.astrogaami.com | astrogaami@gmail.com | +91-8500-74-1729</div>
+</body>
+</html>
